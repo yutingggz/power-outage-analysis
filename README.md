@@ -49,6 +49,38 @@ plot1
 
 ## Framing a Prediction Problem
 
+**What We are Predicting**
+
+Our goal is to predict the duration (in hours) of a major U.S. outage after the incident has been detected and an initial cause category assigned, but before restoration. The response variable is `OUTAGE.DURATION` / 60, which will be named as `DURATION.HOURS`. We choose this variable because estimating the outage duration can help us anticipate the impacts of power outage when it happens.
+
+**How to Evaluate Our Prediction**
+
+We choose `root mean squared error (RMSE)` as our primary metric, measured in hours.  We choose RMSE because it will penalize heavily, or enlarge large errors of estimates.
+
+We also report `mean absolute error (MAE)` as a supplementary metric, because this distribution is highly right-skewed, so RMSE can be dominated by a handful of extreme events.
+
+For both metrics, lower values represents better prediction performance.
+
+**What is the Prediction Made**
+
+We have already assumed that the predictions are made after the incident has been detected and an initial cause category assigned, but before restoration.
+
+Under the assumption, the following information is available at the time of prediction:
+
+`CAUSE.CATEGORY`: the initially assigned category of the outage.
+
+`CLIMATE.REGION`: the geographical climate region, which is a fixed regional attribute.
+
+`MONTH` and `YEAR`: the month and year when the outage begins.
+
+By using these features, we will be able to predict the `OUTAGE.DURATION`.
+
+We have excluded information that may not be available at prediction time, including restoration timestamps, the number of affected customers etc. We will also exclude the actual outage duration as a predictor, since it is out response variable.
+
+We train and evaluate our models using outages with recorded durations, splitting the data into 75% training and 25% testing. This will help to ensure a fail comparison.
+
+The results represent performance on similarly sampled historical events and do not necessarily guarantee accuracy for future outages.
+
 ## Baseline Model
 
 ## Final Model
