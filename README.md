@@ -35,6 +35,14 @@ The relationship between outage causes and durations helps us identify differenc
 
 ## Data Cleaning and Exploratory Data Analysis
 
+plot1
+<iframe
+  src="plots/univariate_bar.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
 ## Assessment of Missingness
 
 ## Hypothesis Testing
