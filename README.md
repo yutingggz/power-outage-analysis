@@ -30,6 +30,7 @@ Our analysis focuses on the following two columns:
 |:---|:---|
 | `CAUSE.CATEGORY` | The category of primary causes of power outage. This column includes information of whether the power outage is caused by severe-weather or equipment-failure. There are seven categories, and about half of the data is severe-weather while about 4% is equipment-failure. |
 | `OUTAGE.DURATION` | The duration of the power outage, measured in minutes. We use this column to compare how long outages last across the two cause categories. Outage duration hours have a mean of around 44, median of 12, minimum of 0, and maximum of 1811. |
+| `CLIMATE.REGION` | 9 observed regions and 6 missing values. It's used as the cause–duration relationship could vary across regions |
 
 The relationship between outage causes and durations helps us identify differences in outage patterns and gives insights into the potential impact of different causes on electricity restoration.
 
@@ -49,11 +50,11 @@ plot1
 
 ## Framing a Prediction Problem
 
-**What We are Predicting**
+### What We are Predicting
 
 Our goal is to predict the duration (in hours) of a major U.S. outage after the incident has been detected and an initial cause category assigned, but before restoration. The response variable is `OUTAGE.DURATION` / 60, which will be named as `DURATION.HOURS`. We choose this variable because estimating the outage duration can help us anticipate the impacts of power outage when it happens.
 
-**How to Evaluate Our Prediction**
+### How to Evaluate Our Prediction
 
 We choose `root mean squared error (RMSE)` as our primary metric, measured in hours.  We choose RMSE because it will penalize heavily, or enlarge large errors of estimates.
 
@@ -61,7 +62,7 @@ We also report `mean absolute error (MAE)` as a supplementary metric, because th
 
 For both metrics, lower values represents better prediction performance.
 
-**What is the Prediction Made**
+### What is the Prediction Made
 
 We have already assumed that the predictions are made after the incident has been detected and an initial cause category assigned, but before restoration.
 
