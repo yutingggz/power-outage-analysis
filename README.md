@@ -49,6 +49,10 @@ We also checked recorded durations against differences between the constructed t
 `CLIMATE.REGION` is a nominal feature with **nine observed climate regions** and **six missing values**. We leave those missing values in the dataset; for plots and the region-by-cause table only, they appear under the explicit category “Missing.” 
 
 The first few rows of the cleaned dataframe:
+<iframe src="assets/cleaned_df_head.html"
+        width="100%"
+        height="400"
+        frameborder="0"></iframe>
 
 plot1
 <iframe
