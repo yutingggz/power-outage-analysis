@@ -370,6 +370,11 @@ One possible explanation is that outage durations vary substantially, with some 
 
 Here is a histogram showing the absolute differences of shuffled groups, and the red dashed line shows the actual difference. The red line is left of all the shuffled differences. 
 
-**plot**
+<iframe
+  src="assets/step8.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
 
 Overall, our test does not show a statistically significant difference in model performance between the two groups. However, failing to reject the null hypothesis does not mean that we can conclude that the model is completely fair.
