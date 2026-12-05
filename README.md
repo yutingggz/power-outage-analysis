@@ -339,3 +339,37 @@ Although the Random Forest model performs better than our baseline model, predic
 
 
 ## Fairness Analysis
+
+### Fairness Question and Hypotheses
+
+**Question:** Does our final model predict outage durations has different levels of accuracy for severe-weather outages and outages caused by other reasons?
+
+We want to see whether the model makes different-sized prediction errors for these two groups.
+
+- **Group X:** Outages caused by severe weather.
+- **Group Y:** Outages caused by other reasons.
+- **Metric:** RMSE, measured in hours. We use RMSE because our prediction task is a regression problem, and RMSE is used to measure the typical size of prediction errors while giving more weights to larger errors.
+- **Null hypothesis:** The model's RMSE is the same for both groups, and any difference we observe is due to random chance.
+- **Alternative hypothesis:** The model's RMSE is different between the two groups.
+- **Test statistic:** The absolute difference between the two groups' RMSE values.
+- **Significance level:** α = 0.05.
+
+We use a two-sided permutation test with 10,000 repetitions. In each repetition, we shuffle the group labels and calculate the difference in RMSE between the two shuffled groups while keeping the group sizes fixed. We then compare these differences with the observed difference to calculate the p-value. We use the predictions from our final model on the test set, without retraining the model.
+
+### Fairness Test Results
+
+Our test set has 181 severe-weather outages and 188 outages caused by other reasons. The RMSE for severe-weather outages is **97.77 hours**, while the RMSE for other outages is **123.93 hours**. This means our model has a lower prediction error for severe-weather outages, with an absolute difference of about **26.16 hours**. 
+
+After running 10,000 permutations, we get a **p-value of 1.0000**. Since the p-value is greater than our significance level of 0.05, we **fail to reject the null hypothesis**. We do not have enough statistical evidence to conclude that the model performs differently for the two groups. However, this does not mean the model is equally accurate for both groups, since the actual RMSE values are different, and a few unusually long outages may have a large effect on RMSE.
+
+### Interpretation of the Permutation Test
+
+The p-value of 1.0000 may seem unusual, especially because the two groups have different RMSE values. However, it's not calculated incorrectly within our permutation test results. All 10,000 shuffled differences were larger than the actual difference of 26.16 hours, which will result in a p-value of 1.0000.
+
+One possible explanation is that outage durations vary substantially, with some outages lasting much longer than others. Since RMSE assign more weights on larger prediction errors, a few usually large errors can stronly affect the metric.
+
+Here is a histogram showing the absolute differences of shuffled groups, and the red dashed line shows the actual difference. The red line is left of all the shuffled differences. 
+
+**plot**
+
+Overall, our test does not show a statistically significant difference in model performance between the two groups. However, failing to reject the null hypothesis does not mean that we can conclude that the model is completely fair.
