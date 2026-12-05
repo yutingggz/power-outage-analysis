@@ -5,10 +5,6 @@ An analysis of power outage causes, durations, and regional patterns.
 
 DSC 80 Final Project — UC San Diego
 
-## Major Power Outages Analysis in the United States
-
-DSC 80 Final Project — UC San Diego
-
 By Yunjia Xing and Yuting Zhu
 
 ## Introduction
@@ -253,6 +249,8 @@ The permutation-test p-value was 0.0002. At α = 0.05, we reject the null hypoth
 
 Our goal is to predict the duration (in hours) of a major U.S. outage after the incident has been detected and an initial cause category assigned, but before restoration. The response variable is `OUTAGE.DURATION` / 60, which will be named as `DURATION.HOURS`. We choose this variable because estimating the outage duration can help us anticipate the impacts of power outage when it happens.
 
+This is a regression problem because we are predicting a numerical value: the duration of a power outage in hours.
+
 ### How to Evaluate Our Prediction
 
 We choose `root mean squared error (RMSE)` as our primary metric, measured in hours.  We choose RMSE because it will penalize heavily, or enlarge large errors of estimates.
@@ -296,7 +294,7 @@ We apply `OneHotEncoder` to both variables using a `ColumnTransformer` within a 
 
 `OneHotEncoder` treats the missing values as a seperate category in the training data, and unseen categories in the test set are ignored. We do not impute climate regions because we don't know the region and we don't want it to be an incorrect value. Preprocessing and tree fitting happens only on the training data to prevent data leakage.
 
-We set `max_depth=4` and `min_samples_leaf=10` for a simple baseline and prevent overfitting. We evaluate the model on the test set using RMSE and MAE.
+We set `max_depth=4` and `min_samples_split=10` to keep the baseline decision tree relatively simple and reduce overfitting. We evaluate the model on the test set using RMSE and MAE.
 
 ### Baseline Model Performance and Evaluation
 
