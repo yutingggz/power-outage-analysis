@@ -36,6 +36,20 @@ The relationship between outage causes and durations helps us identify differenc
 
 ## Data Cleaning and Exploratory Data Analysis
 
+### Data Cleaning
+
+We imported the Excel workbook with the sixth row as its header, discarded the units row and the non-observation `variables` column, and used `OBS` as the observation identifier. This produced **1,534 outage observations** and **55 original data columns**, with `OBS` used as the observation index. The removed row and column contained metadata rather than actual outage events.
+
+During import, pandas recognized default missing-value markers such as `NA` as `NaN`. We also checked the relevant cause, region, date, time, and duration columns for other possible literal placeholders (`?`, `-`, `--`, `NA`, `N/A`, and similar tokens) and found no additional markers. We retained missing values rather than dropping incomplete rows, which allows us to preserve observations that could be useful for other analyses.
+
+We combined `OUTAGE.START.DATE` with `OUTAGE.START.TIME` into `OUTAGE.START`, and combined the two restoration fields into `OUTAGE.RESTORATION`; we then removed the four original date and time columns. We converted `OUTAGE.DURATION` to numeric and created an hours version for interpretation.
+
+We also checked recorded durations against differences between the constructed timestamps. Among the records with all three values available, the few records with non-zero differences between the reported duration and the timestamp-derived duration has discrepancies of either +60 or -60 minutes. This is consistent with possible daylight-saving-time effects, but the data along do not establish the cause. Therefore, we retain the original recorded `OUTAGE.DURATION` for the following analyses.
+
+`CLIMATE.REGION` is a nominal feature with **nine observed climate regions** and **six missing values**. We leave those missing values in the dataset; for plots and the region-by-cause table only, they appear under the explicit category “Missing.” 
+
+The first few rows of the cleaned dataframe:
+
 plot1
 <iframe
   src="plots/univariate_bar.html"
