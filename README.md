@@ -205,6 +205,29 @@ Taken together, the tests provide evidence of an association between duration mi
 
 ## Hypothesis Testing
 
+**Research question:** Do major power outages attributed to severe weather have a greater mean duration than those attributed to equipment failure?
+
+**Null hypothesis:** Severe-weather and equipment-failure outages have the same mean duration.
+
+**Alternative hypothesis:** Severe-weather outages have a greater mean duration than equipment-failure outages. 
+
+**Test statistic:** Difference in means. Specifically, the mean duration for severe weather minus mean duration for equipment failure, in hours.
+
+**Significance level:** α = 0.05.
+
+We used a **one-sided permutation test** with **10,000** random shuffles of the group labels. In each shuffle, outage durations remained fixed and the test statistic was recalculated. Rows missing duration were excluded from this analysis. We chose a permutation test because we are comparing the mean outage durations between two independent groups. By shuffling the group labels while keeping the observed durations fixed, we can evaluate whether the observed difference in means is larger than what would be expected under the null hypothesis.
+
+Among outages with reported durations, severe-weather outages (n = 744) had mean **64.73 hours** and equipment-failure outages (n = 55) had mean **30.28 hours**. The observed difference was **34.45 hours**, with the severe-weather group having higher mean.
+
+<iframe
+  src="assets/step4.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
+The permutation-test p-value was below 0.01 (about 0.0003). At α = 0.05, we reject the null hypothesis and find statistically significant evidence that severe-weather outages have a greater mean duration than equipment-failure outages. Since these data are observational, this result indicates an association between recorded outage cause and mean duration, but it doesn't establish a causal relationship between severe weather and the duration of outages.
+
 
 
 
