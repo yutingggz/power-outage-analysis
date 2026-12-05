@@ -24,15 +24,23 @@ We chose this dataset because we are interested in understanding how factors lik
 
 ### Key Variables
 
-Our analysis focuses on the following two columns:
+Our analysis focuses on the causes and durations of major power outages in the United States. We also examine geographic, climate, and time-related variables to better understand outage patterns and predict how long outages may last.
 
-| Column | Description |
+The following variables are used throughout our project.
+
+| Variable | Description |
 |:---|:---|
 | `CAUSE.CATEGORY` | The category of primary causes of power outage. This column includes information of whether the power outage is caused by severe-weather or equipment-failure. There are seven categories, and about half of the data is severe-weather while about 4% is equipment-failure. |
-| `OUTAGE.DURATION` | The duration of the power outage, measured in minutes. We use this column to compare how long outages last across the two cause categories. Outage duration hours have a mean of around 44, median of 12, minimum of 0, and maximum of 1811. |
-| `CLIMATE.REGION` | 9 observed regions and 6 missing values. It's used as the cause–duration relationship could vary across regions |
-
-The relationship between outage causes and durations helps us identify differences in outage patterns and gives insights into the potential impact of different causes on electricity restoration.
+| `OUTAGE.DURATION` | The duration of the power outage in minutes. We use this to compare how long outages last across the two cause categories. Outage duration hours have a mean of around 44, median of 12, minimum of 0, and maximum of 1811. |
+| `CLIMATE.REGION` | The climate region where an outage occurred. There are nine observed regions, with six missing values. We use this to examine geographic patterns. |
+| `YEAR` | The year when an outage occurred. We use this to investigate whether missing outage durations are related to the year. |
+| `MONTH` | The month when an outage occurred, from 1 to 12. We use this in our final model because outage patterns may change throughout the year. |
+| `ANOMALY.LEVEL` | A numerical value describing temperature anomalies. We use this to investigate whether missing outage durations are related to climate conditions. |
+| `CLIMATE.CATEGORY` | The climate condition associated with an outage, such as El Niño, La Niña, or normal conditions. We use this as an additional feature in our final prediction model. |
+| `OUTAGE.START.DATE` | The date when an outage began. We combine it with `OUTAGE.START.TIME` during data cleaning. |
+| `OUTAGE.START.TIME` | The time when an outage began. We combine it with `OUTAGE.START.DATE` to create a single timestamp. |
+| `OUTAGE.RESTORATION.DATE` | The date when electricity was restored. We combine it with `OUTAGE.RESTORATION.TIME` during data cleaning. |
+| `OUTAGE.RESTORATION.TIME` | The time when electricity was restored. We use it to create a restoration timestamp and check outage durations. |
 
 
 
