@@ -80,7 +80,12 @@ The histogram shows a strongly right-skewed distribution of outage duration, wit
 
 #### Climate-region distribution
 
-
+<iframe
+  src="assets/plot3_unibar_region.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
 
 The dataset contains outages from 9 observed climate regions and 6 outages with an unrecorded region. It shows that the power outages are distributed unevenly across the climate regions. The Northeast has the highest number of recorded outages (350), followed by the South (229) and West (217), while the least one West North Central has only 17 observations. 
 
