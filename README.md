@@ -269,7 +269,7 @@ Under the assumption, the following information is available at the time of pred
 
 `CLIMATE.REGION`: the geographical climate region, which is a fixed regional attribute.
 
-`MONTH` and `CLIMATE.CATEGORY`: the month and climate category when the outage begins.
+`MONTH` and `CLIMATE.CATEGORY`: the month and climate category when the outage begins. We assume that climate information was available when the outage began because NOAA regularly monitors El Niño and La Niña conditions.
 
 By using these features, we will be able to predict the `OUTAGE.DURATION`.
 
@@ -346,7 +346,7 @@ Although the Random Forest model performs better than our baseline model, predic
 
 ### Fairness Question and Hypotheses
 
-**Question:** Does our final model predict outage durations has different levels of accuracy for severe-weather outages and outages caused by other reasons?
+**Question:** Does our final model predict outage durations with different levels of accuracy for severe-weather outages compared to outages caused by other reasons?
 
 We want to see whether the model makes different-sized prediction errors for these two groups.
 
