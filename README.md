@@ -265,7 +265,7 @@ Under the assumption, the following information is available at the time of pred
 
 `CLIMATE.REGION`: the geographical climate region, which is a fixed regional attribute.
 
-`MONTH` and `YEAR`: the month and year when the outage begins.
+`MONTH` and `CLIMATE.CATEGORY`: the month and climate category when the outage begins.
 
 By using these features, we will be able to predict the `OUTAGE.DURATION`.
 
