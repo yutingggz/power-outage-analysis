@@ -54,13 +54,46 @@ The first few rows of the cleaned dataframe:
         height="400"
         frameborder="0"></iframe>
 
-plot1
-<iframe
-  src="plots/univariate_bar.html"
-  width="800"
-  height="600"
-  frameborder="0"
-></iframe>
+### Univariate Analysis
+
+#### Number of power outages by cause category
+
+All 1,534 observations have a recorded `CAUSE.CATEGORY`, so every outage is represented in the chart. The bar chart shows how common each cause are, which the most common cause of power outage is severe weather of 763 events, followed by intentional attacks with 418 observations. The remaining five categories have substantially fewer recorded outages, with equipment failure accounting for only 60 observations.
+
+#### Distribution of power outage duration
+
+The histogram shows a strongly right-skewed distribution of outage duration, with most recorded outages concentrated at relatively short durations and a small amount of outages last much longer. The mean duration is about 43.76 hours, much higher than the median of about 11.68 hours, because of a few extremly long outages.
+
+#### Climate-region distribution
+
+The dataset contains outages from 9 observed climate regions and 6 outages with an unrecorded region. It shows that the power outages are distributed unevenly across the climate regions. The Northeast has the highest number of recorded outages (350), followed by the South (229) and West (217), while the least one West North Central has only 17 observations. 
+
+### Bivariate Analysis
+
+#### Log-transformed duration by cause
+
+The box plot compares severe-weather and equipment-failure outage durations using a log transformation, `ln(1 + duration in hours)`, which compresses extreme values and makes the central portions of the distributions easier to compare. Severe-weather outages have a higher median duration (41 hours) than equipment-failure outages (3.68 hours), although this difference does not mean that every severe-weather outage lasts longer.
+
+#### Median outage duration by climate region
+
+The bar chart shows substantial differences in median outage duration across climate regions. East North Central has the highest median duration at 3,120 minutes (52 hours), while West North Central has the lowest at only 59.5 minutes.
+
+
+### Interesting Aggregates
+
+Since our research question and hypothesis test focus on severe weather and equipment failure, we emphasize these two cause categories in the aggregate summaries.
+
+#### Outage Summary by Cause Category
+
+We grouped records by `CAUSE.CATEGORY`, distinguishing the number of recorded outages from the number with nonmissing durations. The mean and median are calculated using available durations only. 
+
+From the table, we can see that severe weather accounts for 763 recorded outages, with 744 valid duration records, while equipment failure accounts for 60 outages, with 55 valid duration records. The mean duration of severe-weather outages is 64.73 hours, compared with 30.28 hours for equipment-failure outages. Their median durations also differ substantially: 41 hours for severe weather and 3.68 hours for equipment failure. This descriptive comparison provides context for our permutation test in the hypothesis testing, which examines whether severe-weather outages have a greater mean duration than equipment-failure outages. The table also illustrates that outage frequency and duration do not necessarily follow the same pattern: intentional attacks are the second most frequent cause (418 outages), but have a median duration of only 0.93 hours.
+
+#### Outage Counts by Climate Region and Cause Category
+
+We also created a region-by-cause pivot table that counts records in each combination. This helps show that the types of outages recorded vary across regions. Missing climate regions are explicitly counted instead of silently excluded.
+
+The pivot table provides geographic context for the comparison between severe weather and equipment failure. Severe-weather outages are more numerous than equipment-failure outages in every climate region with recorded region information. They are particularly frequent in the Northeast (176), Central (135), Southeast (118), South (113), and East North Central (104). In comparison, equipment-failure outages are less common across all regions, with the highest count in the West (21), followed by the South (10). This geographic distribution helps describe where these two types of outages are recorded, while our Step 4 hypothesis test focuses specifically on differences in their durations. However, these values are raw counts rather than rates, so they should not be interpreted as evidence that certain regions have a higher risk of experiencing either type of outage.
 
 ## Assessment of Missingness
 
