@@ -234,7 +234,7 @@ Among outages with reported durations, severe-weather outages (n = 744) had mean
   frameborder="0"
 ></iframe>
 
-The permutation-test p-value was below 0.01 (about 0.0003). At α = 0.05, we reject the null hypothesis and find statistically significant evidence that severe-weather outages have a greater mean duration than equipment-failure outages. Since these data are observational, this result indicates an association between recorded outage cause and mean duration, but it doesn't establish a causal relationship between severe weather and the duration of outages.
+The permutation-test p-value was 0.0002. At α = 0.05, we reject the null hypothesis and find statistically significant evidence that severe-weather outages have a greater mean duration than equipment-failure outages. Since these data are observational, this result indicates an association between recorded outage cause and mean duration, but it doesn't establish a causal relationship between severe weather and the duration of outages.
 
 
 
