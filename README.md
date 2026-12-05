@@ -34,6 +34,11 @@ Our analysis focuses on the following two columns:
 
 The relationship between outage causes and durations helps us identify differences in outage patterns and gives insights into the potential impact of different causes on electricity restoration.
 
+
+
+
+
+
 ## Data Cleaning and Exploratory Data Analysis
 
 ### Data Cleaning
@@ -140,9 +145,59 @@ We also created a region-by-cause pivot table that counts records in each combin
 
 The pivot table provides geographic context for the comparison between severe weather and equipment failure. Severe-weather outages are more numerous than equipment-failure outages in every climate region with recorded region information. They are particularly frequent in the Northeast (176), Central (135), Southeast (118), South (113), and East North Central (104). In comparison, equipment-failure outages are less common across all regions, with the highest count in the West (21), followed by the South (10). This geographic distribution helps describe where these two types of outages are recorded, while our Step 4 hypothesis test focuses specifically on differences in their durations. However, these values are raw counts rather than rates, so they should not be interpreted as evidence that certain regions have a higher risk of experiencing either type of outage.
 
+
+
+
+
 ## Assessment of Missingness
 
+### NMAR Analysis
+
+`OUTAGE.DURATION` could be **NMAR (Not Missing At Random)** if outages that last particularly long are more likely to have incomplete duration records, so the chance that duration is absent depends on the unobserved duration itself. Another explanation is that some outages may still be ongoing when the dataset is compiled, making their final durations unavailable. This is a plausible explanation based on the data collection process, rather than mechanisms we can establish from the observed records alone.
+
+Additional information—such as whether an outage was still ongoing when the dataset was compiled, the availability of restoration records, and the utility's reporting practices—could help explain missing durations. If these observed details fully explained missingness, a MAR (Missing At Random) explanation could be more appropriate.
+
+### Missingness Dependency
+
+`OUTAGE.DURATION` is missing for **58 of 1,534** outages. We used **two-sided permutation tests** (10,000 shuffles, significance level **0.05**) to investigate whether missingness is associated with observed numerical variables. For each test, the statistic is the **absolute difference in the variable’s mean** between outages with missing and recorded durations.
+
+#### Test A — `ANOMALY.LEVEL`
+
+**Null Hypothesis:** The mean `anomaly level` is the same for outages with missing and recorded `OUTAGE.DURATION`.
+
+**Alternative Hypothesis:** the means `anomaly level` differ between outages with missing and recorded `OUTAGE.DURATION`.
+
+We excluded rows with missing anomaly values only from this test, leaving 1,525 observations with 49 outages with missing durations.
+
+The mean anomaly level was **0.592** when duration was missing versus **-0.120** when it was recorded; the observed absolute mean difference was **0.712**, with permutation **p = 0.0001**. At α = 0.05, we reject the null hypothesis. This provide statistically significant evidence that the missingness of `OUTAGE.DURATION` is associated with `ANOMALY.LEVEL`.
+
+**plots**
+
+#### Test B — `YEAR`
+
+**Null Hypothesis:** The mean `YEAR` is the same for outages with missing and recorded `OUTAGE.DURATION`.
+
+**Alternative Hypothesis:** the means `YEAR` differ between outages with missing and recorded `OUTAGE.DURATION`.
+
+All **1,534 records**, including **58** missing durations, were eligible for this test.
+
+The mean year was **2009.879** for missing durations and **2010.129** for recorded durations, an absolute difference of **0.249 years**. The permutation test gave **p = 0.6401**, so we fail to reject the null at α = 0.05. This does **not** prove missingness is independent of year; our test did not detect a difference in mean year.
+
+**plots**
+
+Taken together, the tests provide evidence of an association between duration missingness and the observed `ANOMALY.LEVEL`, but do not detect a statistically significant difference in mean `YEAR` between the two groups. These results do not identify the complete missing-data mechanism or prove whether the data are MAR, MCAR, or NMAR.
+
+
+
+
+
+
 ## Hypothesis Testing
+
+
+
+
+
 
 ## Framing a Prediction Problem
 
@@ -178,8 +233,23 @@ We train and evaluate our models using outages with recorded durations, splittin
 
 The results represent performance on similarly sampled historical events and do not necessarily guarantee accuracy for future outages.
 
+
+
+
+
+
 ## Baseline Model
 
+
+
+
+
+
 ## Final Model
+
+
+
+
+
 
 ## Fairness Analysis
