@@ -171,7 +171,20 @@ We excluded rows with missing anomaly values only from this test, leaving 1,525 
 
 The mean anomaly level was **0.592** when duration was missing versus **-0.120** when it was recorded; the observed absolute mean difference was **0.712**, with permutation **p = 0.0001**. At α = 0.05, we reject the null hypothesis. This provide statistically significant evidence that the missingness of `OUTAGE.DURATION` is associated with `ANOMALY.LEVEL`.
 
-**plots**
+<iframe
+  src="assets/step3_1.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
+<iframe
+  src="assets/step3_2.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
 
 #### Test B — `YEAR`
 
@@ -182,8 +195,6 @@ The mean anomaly level was **0.592** when duration was missing versus **-0.120**
 All **1,534 records**, including **58** missing durations, were eligible for this test.
 
 The mean year was **2009.879** for missing durations and **2010.129** for recorded durations, an absolute difference of **0.249 years**. The permutation test gave **p = 0.6401**, so we fail to reject the null at α = 0.05. This does **not** prove missingness is independent of year; our test did not detect a difference in mean year.
-
-**plots**
 
 Taken together, the tests provide evidence of an association between duration missingness and the observed `ANOMALY.LEVEL`, but do not detect a statistically significant difference in mean `YEAR` between the two groups. These results do not identify the complete missing-data mechanism or prove whether the data are MAR, MCAR, or NMAR.
 
