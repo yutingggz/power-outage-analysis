@@ -274,6 +274,23 @@ The results represent performance on similarly sampled historical events and do 
 
 ## Baseline Model
 
+### Baseline Model: Decision Tree Regressor
+
+We choose a `Decision Tree Regressor` as our baseline model. We use two nominal categorical features: `CAUSE.CATEGORY` and `CLIMATE.REGION`, to predict `DURATION.HOURS`. Neither feature is quantitative or ordinal.
+
+We apply `OneHotEncoder` to both variables using a `ColumnTransformer` within a `Pipeline` that includes `DecisionTreeRegressor`.
+
+`OneHotEncoder` treats the missing values as a seperate category in the training data, and unseen categories in the test set are ignored. We do not impute climate regions because we don't know the region and we don't want it to be an incorrect value. Preprocessing and tree fitting happens only on the training data to prevent data leakage.
+
+We set `max_depth=4` and `min_samples_leaf=10` for a simple baseline and prevent overfitting. We evaluate the model on the test set using RMSE and MAE.
+
+### Baseline Model Performance and Evaluation
+
+Our Decision Tree Regressor has a Root Mean Squared Error (RMSE) of 118.53 hours and a Mean Absolute Error (MAE) of 42.38 hours on the test set.
+
+The current model isn't very good because its prediction errors are relatively large. Our model has an MAE of 42.38, meaning that the predicted outage duration differs from the actual duration by around 42.38 hours on average in absolute terms. RMSE is even higher, suggesting that the model makes some especially large prediction errors, which may be related to the highly right-skewed distribution of outage durations as observed in the EDA process.
+
+One possible explanation is that our model uses only two features, `CAUSE.CATEGORY` and `CLIMATE.REGION`. Even if these features are associated, they are not enough to make precise predictions. Other potentially important factors could be seasonal conditions and climate anomaly levels. We believe there is room for improvement through additional feature engineering, model selection, and hyperparameter tuning, which we will explore in our final model.
 
 
 
