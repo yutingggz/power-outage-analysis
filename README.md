@@ -58,13 +58,34 @@ The first few rows of the cleaned dataframe:
 
 #### Number of power outages by cause category
 
+<iframe
+  src="assets/plot1_unibar_category.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
 All 1,534 observations have a recorded `CAUSE.CATEGORY`, so every outage is represented in the chart. The bar chart shows how common each cause are, which the most common cause of power outage is severe weather of 763 events, followed by intentional attacks with 418 observations. The remaining five categories have substantially fewer recorded outages, with equipment failure accounting for only 60 observations.
 
 #### Distribution of power outage duration
 
+<iframe
+  src="assets/plot2_unihist_duration.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
 The histogram shows a strongly right-skewed distribution of outage duration, with most recorded outages concentrated at relatively short durations and a small amount of outages last much longer. The mean duration is about 43.76 hours, much higher than the median of about 11.68 hours, because of a few extremly long outages.
 
 #### Climate-region distribution
+
+<iframe
+  src="assets/plot3_unibar_region.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
 
 The dataset contains outages from 9 observed climate regions and 6 outages with an unrecorded region. It shows that the power outages are distributed unevenly across the climate regions. The Northeast has the highest number of recorded outages (350), followed by the South (229) and West (217), while the least one West North Central has only 17 observations. 
 
@@ -72,9 +93,23 @@ The dataset contains outages from 9 observed climate regions and 6 outages with 
 
 #### Log-transformed duration by cause
 
+<iframe
+  src="assets/plot4_bibox_log.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
 The box plot compares severe-weather and equipment-failure outage durations using a log transformation, `ln(1 + duration in hours)`, which compresses extreme values and makes the central portions of the distributions easier to compare. Severe-weather outages have a higher median duration (41 hours) than equipment-failure outages (3.68 hours), although this difference does not mean that every severe-weather outage lasts longer.
 
 #### Median outage duration by climate region
+
+<iframe
+  src="assets/plot5_bibar_region_duration.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
 
 The bar chart shows substantial differences in median outage duration across climate regions. East North Central has the highest median duration at 3,120 minutes (52 hours), while West North Central has the lowest at only 59.5 minutes.
 
@@ -85,11 +120,21 @@ Since our research question and hypothesis test focus on severe weather and equi
 
 #### Outage Summary by Cause Category
 
+<iframe src="assets/agg_table1.html"
+        width="100%"
+        height="400"
+        frameborder="0"></iframe>
+
 We grouped records by `CAUSE.CATEGORY`, distinguishing the number of recorded outages from the number with nonmissing durations. The mean and median are calculated using available durations only. 
 
 From the table, we can see that severe weather accounts for 763 recorded outages, with 744 valid duration records, while equipment failure accounts for 60 outages, with 55 valid duration records. The mean duration of severe-weather outages is 64.73 hours, compared with 30.28 hours for equipment-failure outages. Their median durations also differ substantially: 41 hours for severe weather and 3.68 hours for equipment failure. This descriptive comparison provides context for our permutation test in the hypothesis testing, which examines whether severe-weather outages have a greater mean duration than equipment-failure outages. The table also illustrates that outage frequency and duration do not necessarily follow the same pattern: intentional attacks are the second most frequent cause (418 outages), but have a median duration of only 0.93 hours.
 
 #### Outage Counts by Climate Region and Cause Category
+
+<iframe src="assets/agg_table2.html"
+        width="100%"
+        height="400"
+        frameborder="0"></iframe>
 
 We also created a region-by-cause pivot table that counts records in each combination. This helps show that the types of outages recorded vary across regions. Missing climate regions are explicitly counted instead of silently excluded.
 
