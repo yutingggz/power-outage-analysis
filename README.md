@@ -306,6 +306,33 @@ One possible explanation is that our model uses only two features, `CAUSE.CATEGO
 
 ## Final Model
 
+### Feature engineering
+
+In order to improve our baseline model, we add four new features into the original predictors: `MONTH`,`CLIMATE.CATEGORY`, and two engineered features `WEEKEND` and `START.HOUR`. These additional features allow the model to account for seasonal patterns, climate category, and the time an outage starts. We use the same 75% training and 25% testing split, and the same RMSE and MAE evaluation metrics.
+
+These six features provide different types of information:
+
+**outage cause and location** from the baseline features `CAUSE.CATEGORY` and `CLIMATE.REGION`, **climate and seasonal conditions** from `MONTH` and `CLIMATE.CATEGORY` that account for seasonal patterns and climate conditions, and **temporal patterns** from the engineered features `WEEKEND` and `START.HOUR`.
+
+For preprocessing, `WEEKEND` and `START.HOUR` are extracted from the cleaned `OUTAGE.START` created during data cleaning. `OneHotEncoder` encodes the three categorical columns `CAUSE.CATEGORY`, `CLIMATE.REGION`, and `CLIMATE.CATEGORY`. The three numeric features pass through unchanged. All modeled outages have nonmissing month, climate category, and start timestamps. Missing values in `CLIMATE.REGION` are handled by the encoder.
+
+### Model and hyperparameter selection
+
+We selected `RandomForestRegressor` with 100 trees as our final model. By performing hyperparameter tuning, we find a model that makes more accurate predictions.
+
+We focused on two hyperparameters: `max_depth`, which controls the maximum depth of each decision tree, and `min_samples_split`, which determines the minimum number of samples required to split a tree node. By testing different values for these two parameters, we find a balance between model complexity and prediction accuracy.
+
+We use four-fold cross-validation on the training data to compare different hyperparameter combinations and select the one with the lowest RMSE. The best model is then trained on the full training set and evaluated on the original test set, which is kept separate during model selection.
+
+The best combination uses no maximum limit on tree depth and requires at least 20 samples to split a node. This combination achieved a cross-validation RMSE of approximately 80.70 hours.
+
+### Final Model Performance
+
+The baseline decision tree has an RMSE of **118.53 hours** and MAE of **42.38 hours**. In contrast, our newly tuned six-feature random forest has an RMSE of **111.86 hours** and MAE of **40.59 hours**.
+
+The new model improves the test RMSE by **6.67 hours** and MAE by **1.79 hours**. 
+
+Although the Random Forest model performs better than our baseline model, prediction errors are still relatively large, especially for unusually long outages. The additional features `WEEKEND` and `START.HOUR` provides more information than simply `MONTH`, and may capture differences in operational response conditions. However, the improvement is modest, suggesting that the outage duration may be affected by other factors.
 
 
 
