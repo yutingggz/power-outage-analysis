@@ -1,9 +1,15 @@
 
-# Understanding Major Power Outages in the United States
+# Major Power Outages Analysis in the United States
 
 An analysis of power outage causes, durations, and regional patterns.
 
 DSC 80 Final Project — UC San Diego
+
+## Major Power Outages Analysis in the United States
+
+DSC 80 Final Project — UC San Diego
+
+By Yunjia Xing and Yuting Zhu
 
 ## Introduction
 
